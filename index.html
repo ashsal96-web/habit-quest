@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Quest Tracker</title>
+    <style>
+        body {
+            background-color: #f8e1f1;
+            font-family: 'Comic Sans MS', cursive;
+            color: #6a1b9a;
+            text-align: center;
+        }
+        .habit {
+            margin: 20px;
+            padding: 20px;
+            border: 2px solid #ff4e50;
+            border-radius: 10px;
+            background-color: #ffe0f1;
+        }
+        .progress-bar {
+            width: 100%;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .progress {
+            height: 20px;
+            background-color: #ff4e50;
+            width: 0;
+            border-radius: 10px;
+        }
+        .level-up {
+            margin-top: 30px;
+            font-size: 24px;
+            color: #ff6f00;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🌟 Habit Quest Tracker 🌟</h1>
+    <div id="habits"></div>
+    <div class="level-up" id="level-up"></div>
+
+    <script>
+        const habits = [
+            { name: "🍃 Magical Greens Potion", target: 3, current: 0 },
+            { name: "🪥 Nightly Sparkle Brush", target: 5, current: 0 },
+            { name: "✨ Radiant Skincare", target: 7, current: 0 },
+            { name: "⏰ Dawn Warrior Wake-up", target: 4, current: 0 },
+            { name: "🏃‍♀️ Magical Movement", target: 7, current: 0 },
+            { name: "📖 Enchanted Reading", target: 4, current: 0 },
+            { name: "💤 Dreamy Sleep", target: 5, current: 0 },
+            { name: "💊 Potion of Vitality", target: 5, current: 0 }
+        ];
+
+        let totalXP = 0;
+        const levelUpThreshold = 20;  // XP needed to level up
+        let level = 1;
+
+        function createHabitElement(habit) {
+            const div = document.createElement('div');
+            div.className = 'habit';
+            div.innerHTML = `
+                <h3>${habit.name}</h3>
+                <div class="progress-bar">
+                    <div class="progress" style="width: ${(habit.current / habit.target) * 100}%"></div>
+                </div>
+                <p>${habit.current}/${habit.target} days completed</p>
+                <button onclick="completeHabit('${habit.name}')">Complete Habit</button>
+            `;
+            return div;
+        }
+
+        function completeHabit(name) {
+            const habit = habits.find(h => h.name === name);
+            if (habit.current < habit.target) {
+                habit.current++;
+                totalXP++;
+                updateHabits();
+                checkLevelUp();
+            } else {
+                alert("You've completed this habit for the week!");
+            }
+        }
+
+        function checkLevelUp() {
+            if (totalXP >= level * levelUpThreshold) {
+                level++;
+                document.getElementById('level-up').innerText = `🎉 Level Up! You are now Level ${level}! 🎉`;
+            }
+        }
+
+        function updateHabits() {
+            const habitsDiv = document.getElementById('habits');
+            habitsDiv.innerHTML = '';
+            habits.forEach(habit => {
+                habitsDiv.appendChild(createHabitElement(habit));
+            });
+        }
+
+        updateHabits();
+    </script>
+
+</body>
+</html>
